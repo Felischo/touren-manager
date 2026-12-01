@@ -8,6 +8,11 @@ on:
         required: true
         default: v0.0.0
         type: string
+      build_ref:
+        description: Git branch or tag containing the source to build
+        required: true
+        default: main
+        type: string
 
 permissions:
   contents: read
@@ -21,7 +26,7 @@ jobs:
       - name: Check out release source
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.release_tag }}
+          ref: ${{ inputs.build_ref }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -31,6 +36,20 @@ jobs:
 
       - name: Build universal DMG
         run: npm ci && npm run build && npx electron-builder --mac dmg --universal --publish never
+
+      - name: Verify the application archive
+        run: |
+          app_archive="release/mac-universal/Touren Manager.app/Contents/Resources/app.asar"
+          node -e '
+            const files = require("@electron/asar").listPackage(process.argv[1])
+              .map((file) => file.replace(/\\/g, "/").replace(/^\//, ""));
+            for (const required of ["dist/index.html", "electron/main.cjs", "server/index.js"]) {
+              if (!files.includes(required)) {
+                throw new Error(`Missing ${required} from app.asar`);
+              }
+            }
+            console.log(`Verified ${files.length} files in app.asar`);
+          ' "$app_archive"
 
       - name: Upload DMG to GitHub release
         env:
