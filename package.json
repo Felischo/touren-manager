@@ -49,7 +49,7 @@
         "wait-on": "^9.5.1"
     },
     "overrides": {
-        "minimatch": "11.0.10"
+        "minimatch": "10.2.6"
     },
     "main": "electron/main.cjs",
     "build": {
