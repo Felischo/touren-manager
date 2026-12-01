@@ -2,6 +2,10 @@
 
 Touren Manager is a locally usable expedition planner. Create tours, plan routes, organize equipment and meals, track a budget, and print or save a Mission Brief. The interface is available in German and English.
 
+## Download
+
+Download the [Windows 64-bit installer](https://github.com/Felischo/touren-manager/releases/latest/download/Touren%20Manager%20Setup%200.0.0.exe). The installer is unsigned, so Windows may show a SmartScreen warning.
+
 ## Features
 
 - Dashboard and expedition list; create, edit, and delete expeditions.
