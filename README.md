@@ -9,6 +9,27 @@ Touren Manager is a locally usable expedition planner. Create tours, plan routes
 
 The installers are unsigned. Windows may show a SmartScreen warning, and macOS may require you to allow the app to open in Privacy & Security.
 
+## Install and use on macOS
+
+1. Download the [universal macOS DMG](https://github.com/Felischo/touren-manager/releases/latest/download/Touren-Manager-macOS-universal.dmg). It supports both Intel Macs and Apple Silicon Macs; Rosetta is not required.
+2. Open the downloaded `.dmg` file.
+3. Drag **Touren Manager.app** into the **Applications** folder.
+4. Eject the mounted Touren Manager disk image, then open the app from Applications or Spotlight.
+
+### First launch and macOS security
+
+The app is currently not code-signed or notarized, so macOS may warn that it cannot verify the developer. Only use this override for the installer downloaded from this project's GitHub release:
+
+1. In Applications, Control-click **Touren Manager.app** and choose **Open**.
+2. Confirm **Open** in the warning dialog. macOS may ask you to approve the app again after an update.
+3. If macOS still blocks the app, try opening it once, then go to **System Settings → Privacy & Security**. In the Security section, choose **Open Anyway** for Touren Manager and confirm.
+
+### Data, backups, and updates
+
+Your profile, expeditions, and attached documents are stored locally on that Mac; they are not synchronized to the cloud. To move data to another computer, use **Settings → Local data and backups** to create a JSON backup, then restore it on the other installation. Backups can contain personal details and attached files, so keep them private.
+
+To update the app, quit it, open the newer DMG, and copy the new **Touren Manager.app** into Applications, choosing **Replace** when asked. Make a backup before updating if the data is important.
+
 ## Features
 
 - Dashboard and expedition list; create, edit, and delete expeditions.
