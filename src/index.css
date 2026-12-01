@@ -153,12 +153,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 @page {
   size: A4;
-  margin: 12mm 12mm 14mm;
+  margin: 0;
 }
 
 @media print {
-  html, body {
+  html, body, #root, #root > div, main {
     min-width: 0 !important;
+    margin: 0 !important;
     background: #fff !important;
     color: #17211f !important;
     -webkit-print-color-adjust: exact;
@@ -173,10 +174,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     width: 100% !important;
     max-width: none !important;
     margin: 0 !important;
-    padding: 0 !important;
+    padding: 12mm !important;
     border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
+    background: #fff !important;
     font-size: 9pt !important;
     line-height: 1.4 !important;
   }

@@ -91,3 +91,7 @@ The automated tests currently cover backup validation and attachment integrity. 
 - Offline map tiles and automatic route/elevation calculations require external OpenStreetMap/Valhalla services; no tile downloading or cloud synchronization is provided.
 - Budget amounts are not converted when an expedition's currency is changed.
 - Web-browser and Electron stores remain independent; transfer between them is manual through a backup.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](./LICENSE) for details.
