@@ -4,7 +4,10 @@ Touren Manager is a locally usable expedition planner. Create tours, plan routes
 
 ## Download
 
-Download the [Windows 64-bit installer](https://github.com/Felischo/touren-manager/releases/latest/download/Touren.Manager.Setup.0.0.0.exe). The installer is unsigned, so Windows may show a SmartScreen warning.
+- [Windows 64-bit installer](https://github.com/Felischo/touren-manager/releases/latest/download/Touren.Manager.Setup.0.0.0.exe)
+- [macOS universal disk image](https://github.com/Felischo/touren-manager/releases/latest/download/Touren-Manager-macOS-universal.dmg) for Intel and Apple Silicon Macs.
+
+The installers are unsigned. Windows may show a SmartScreen warning, and macOS may require you to allow the app to open in Privacy & Security.
 
 ## Features
 
@@ -58,6 +61,8 @@ npm.cmd run dist:win
 ```
 
 The installer is written to `release/`. To build an unpacked desktop application instead, run `npm.cmd run dist:dir`. The packaged Electron app serves its frontend from the loopback interface on port `43127`. This stable local origin allows saved browser data to remain available after restarts.
+
+On macOS, run `npm run dist:mac` to create a universal DMG for Intel and Apple Silicon.
 
 ## Local data and first start
 

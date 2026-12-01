@@ -14,6 +14,7 @@
         "electron": "electron .",
         "dev:desktop": "concurrently --kill-others \"npm:server\" \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && electron .\"",
         "dist:win": "npm run build && electron-builder --win nsis",
+        "dist:mac": "npm run build && electron-builder --mac dmg --universal",
         "dist:dir": "npm run build && electron-builder --dir",
         "reset": "node scripts/reset-dev.cjs"
     },
