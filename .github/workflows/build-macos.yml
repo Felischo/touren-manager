@@ -30,7 +30,7 @@ jobs:
           cache: npm
 
       - name: Build universal DMG
-        run: npm ci && npm run build && npx electron-builder --mac dmg --universal
+        run: npm ci && npm run build && npx electron-builder --mac dmg --universal --publish never
 
       - name: Upload DMG to GitHub release
         env:
