@@ -4,7 +4,7 @@ Touren Manager is a locally usable expedition planner. Create tours, plan routes
 
 ## Download
 
-Download the [Windows 64-bit installer](https://github.com/Felischo/touren-manager/releases/latest/download/Touren%20Manager%20Setup%200.0.0.exe). The installer is unsigned, so Windows may show a SmartScreen warning.
+Download the [Windows 64-bit installer](https://github.com/Felischo/touren-manager/releases/latest/download/Touren.Manager.Setup.0.0.0.exe). The installer is unsigned, so Windows may show a SmartScreen warning.
 
 ## Features
 
