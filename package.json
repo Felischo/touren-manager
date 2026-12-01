@@ -1,0 +1,81 @@
+{
+    "name": "touren-manager",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "scripts": {
+        "dev": "concurrently \"npm:server\" \"vite --force\"",
+        "build": "tsc && vite build",
+        "lint":  "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+        "test": "node --import tsx --test tests/backup.test.ts",
+        "preview": "vite preview",
+        "server": "node server/index.js",
+        "electron": "electron .",
+        "dev:desktop": "concurrently --kill-others \"npm:server\" \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+        "dist:win": "npm run build && electron-builder --win nsis",
+        "dist:dir": "npm run build && electron-builder --dir",
+        "reset": "node scripts/reset-dev.cjs"
+    },
+    "dependencies": {
+        "express": "^4.22.3",
+        "leaflet": "^1.9.4",
+        "lucide-react": "^1.71.0",
+        "react": "^18.2.0",
+        "react-dom": "^18.2.0",
+        "react-leaflet": "^4.2.1"
+    },
+    "devDependencies": {
+        "@types/express": "^5.0.6",
+        "@types/leaflet": "^1.9.12",
+        "@types/react": "^18.2.55",
+        "@types/react-dom": "^18.2.19",
+        "@typescript-eslint/eslint-plugin": "^8.74.0",
+        "@typescript-eslint/parser": "^8.74.0",
+        "@vitejs/plugin-react": "^6.3.0",
+        "autoprefixer": "^10.6.2",
+        "concurrently": "^10.0.7",
+        "electron": "^45.3.1",
+        "electron-builder": "^26.18.1",
+        "eslint": "^8.57.1",
+        "eslint-plugin-react-hooks": "^4.6.0",
+        "eslint-plugin-react-refresh": "^0.4.5",
+        "postcss": "^8.5.32",
+        "tailwindcss": "^3.4.17",
+        "tsx": "^4.19.2",
+        "typescript": "^5.2.2",
+        "vite": "^8.4.0",
+        "wait-on": "^9.5.1"
+    },
+    "overrides": {
+        "minimatch": "^11.0.10"
+    },
+    "main": "electron/main.cjs",
+    "build": {
+        "appId": "com.tourenmanager.app",
+        "productName": "Touren Manager",
+        "directories": {
+            "output": "release"
+        },
+        "files": [
+            "dist/**/*",
+            "electron/**/*",
+            "server/index.js",
+            "package.json",
+            "!server/data/**",
+            "!**/*.log",
+            "!**/.env*"
+        ],
+        "win": {
+            "target": [
+                "nsis"
+            ]
+        },
+        "nsis": {
+            "oneClick": false,
+            "allowToChangeInstallationDirectory": true,
+            "createDesktopShortcut": true,
+            "createStartMenuShortcut": true,
+            "shortcutName": "Touren Manager"
+        }
+    }
+}

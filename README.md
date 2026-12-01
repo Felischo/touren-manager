@@ -1,0 +1,93 @@
+# Touren Manager
+
+Touren Manager is a locally usable expedition planner. Create tours, plan routes, organize equipment and meals, track a budget, and print or save a Mission Brief. The interface is available in German and English.
+
+## Features
+
+- Dashboard and expedition list; create, edit, and delete expeditions.
+- Per-expedition route map, waypoint list, distance and elevation summary.
+- GPX route import and export, UTM coordinates, OpenStreetMap map tiles, and hiking-route/elevation requests to Valhalla.
+- Waypoint editing and ordering, with an offline fallback that keeps saved route data usable.
+- Central equipment inventory, expedition packing checklist, meal plan and generated shopping list.
+- Per-expedition budget currencies, participant names and roles, and a document checklist with local PDF/JPG/PNG attachments.
+- A print-ready Mission Brief with route profile, team roster, equipment, meals, budget and document status.
+- Complete local JSON backups, including attached files, with validated restore and a confirmed local-data reset.
+- Local profile setup, language and unit preferences, theme and typography settings.
+
+Profile and expedition data are stored in browser `localStorage`; document files are stored locally in IndexedDB. The desktop app uses Electron's persistent browser profile. Web and desktop data stores are separate and can be transferred with a backup; there is no cloud synchronization.
+
+## Requirements
+
+- Node.js 20.19+ or 22.12+ and npm.
+- Windows is required to build the Windows installer.
+- Internet access is needed for OpenStreetMap map tiles and Valhalla routing/elevation. Offline, saved waypoints remain editable and the Mission Brief uses a local schematic elevation profile; map tiles and automatic route calculations are unavailable and reported in the UI.
+
+## Development
+
+In PowerShell:
+
+```powershell
+npm.cmd install
+npm.cmd run dev
+```
+
+Vite serves the frontend on `http://localhost:5173` and proxies the health endpoint to the local Express server on port `3001`.
+
+To run the desktop app during development:
+
+```powershell
+npm.cmd run dev:desktop
+```
+
+## Build and Windows desktop app
+
+Create the web production build:
+
+```powershell
+npm.cmd run build
+```
+
+Create a Windows NSIS installer:
+
+```powershell
+npm.cmd run dist:win
+```
+
+The installer is written to `release/`. To build an unpacked desktop application instead, run `npm.cmd run dist:dir`. The packaged Electron app serves its frontend from the loopback interface on port `43127`. This stable local origin allows saved browser data to remain available after restarts.
+
+## Local data and first start
+
+On the first start, the setup screen asks for a display name, language, unit system, and experience level. The profile is saved locally only after setup is submitted. If the window is closed before submission, setup appears again next time. Later launches use the saved profile and expedition data.
+
+In **Settings → Local data and backups**, create a JSON backup, restore one, or reset the current app profile. A backup contains profile and appearance settings, expeditions, budgets, participants, checklists, and attached files. Import validates the complete backup and replaces the current local profile only after confirmation. Keep backups private: they may contain personal expedition details and documents.
+
+Document attachments are limited to PDF, JPG and PNG files up to 10 MB each. They stay in the local browser profile; the Mission Brief lists their names and attachment status but does not embed the file contents. Budget currency can be selected per expedition; changing currency changes formatting only and does not convert amounts.
+
+For development, `npm.cmd run reset` separately resets Electron development storage after confirmation.
+
+## Docker
+
+Docker serves the built app and health endpoint locally:
+
+```powershell
+docker compose up --build
+```
+
+Open `http://localhost:3001` (or the port selected with `APP_PORT`). Browser data remains in the browser profile on the computer opening the page.
+
+## Validation
+
+```powershell
+npm.cmd test
+npm.cmd run lint
+npm.cmd run build
+npm.cmd audit
+```
+
+The automated tests currently cover backup validation and attachment integrity. Browser-level workflows and Electron PDF saving still require manual smoke tests.
+
+## Current limitations
+
+- Offline map tiles and automatic route/elevation calculations require external OpenStreetMap/Valhalla services; no tile downloading or cloud synchronization is provided.
+- Budget amounts are not converted when an expedition's currency is changed.
+- Web-browser and Electron stores remain independent; transfer between them is manual through a backup.
